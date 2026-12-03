@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(0 0% 3.9%);
+  --color-foreground: hsl(0 0% 98%);
+  --color-muted-foreground: hsl(0 0% 63.9%);
+  --radius-4xl: 2rem;
+  --radius-6xl: 3rem;
+}
+
+/* Direct fallback for Bamboly Demo font */
+@font-face {
+  font-family: "Bamboly Demo";
+  src:
+    url("https://db.onlinewebfonts.com/t/58ee300970307a1cc399e6bebd7617ce.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/58ee300970307a1cc399e6bebd7617ce.woff") format("woff"),
+    url("https://db.onlinewebfonts.com/t/58ee300970307a1cc399e6bebd7617ce.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* The campus module is a plain HTML custom element mounted by the landing page. */
+campus-event-system {
+  display: block;
+  width: 100%;
+}
+
+/* Native dialog used by the free campus ticket booking module. */
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.84);
+  backdrop-filter: blur(4px);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Font family helpers */
+.font-bamboly {
+  font-family: "Bamboly Demo", Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-poppins {
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- Sliding cursor pill ---------- */
+#cursor {
+  transition:
+    left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    top 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: left, top, width, height;
+}
+
+/* ---------- Mobile: vertical collapsible menu ---------- */
+@media (max-width: 767.98px) {
+  #navList {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    max-height: 0;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.4s ease,
+      padding 0.4s ease,
+      opacity 0.3s ease;
+  }
+  #navShell.open #navList {
+    max-height: 24rem;
+    padding: 0.5rem;
+    opacity: 1;
+  }
+}
+
+/* ---------- Hamburger -> X ---------- */
+#menuBtn.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+#menuBtn.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.3);
+}
+#menuBtn.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Reveal animation ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(-8px);
+  filter: blur(4px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease,
+    filter 0.8s ease;
+  transition-delay: var(--reveal-delay, 0.1s);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cursor,
+  #navList,
+  #menuBtn span {
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+/* "BEYOND" stacked title font size */
+.beyond-title-size {
+  font-size: clamp(7.5rem, 30vw, 28rem);
+}
+
+/* Side word column font size and smooth transition */
+.side-word-size {
+  font-size: clamp(1.3rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.side-word {
+  transition:
+    transform 0.05s linear,
+    opacity 0.05s linear;
+  will-change: transform, opacity;
+}
+
+/* 4-Layer Retro Stack Offsets */
+.layer-blue {
+  color: #89cff0;
+  transform: translateY(18px);
+}
+.layer-orange {
+  color: #ec612c;
+  transform: translateY(12px);
+}
+.layer-green {
+  color: #90ee90;
+  transform: translateY(6px);
+}
+.layer-white {
+  color: #ffffff;
+  transform: translateY(0);
+}
+
+/* Continuous horizontal marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee-scroll 18s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-text-size {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+}
